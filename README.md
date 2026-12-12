@@ -1,21 +1,24 @@
-# Cathy Tukei — Applied Data Science & Healthcare Analytics Portfolio
+# Cathy Tukei — Applied Data Science Portfolio
 
-**MSc Applied Data Science | Master of Public Health (MPH) | Bachelor of Science in Nursing (BSN)**
+**MSc Applied Data Science | Master of Public Health (MPH) | BSc Nursing**
 
-Applied Data Scientist with a clinical oncology, screening, and public health background, specializing in **machine learning, explainable AI (XAI), clinical decision support auditing, and healthcare business intelligence**. I combine frontline clinical domain expertise with Python, R, SQL, and Power BI to build transparent, reproducible, and decision-ready analytical pipelines.
+Applied Data Scientist specializing in **machine learning, explainable AI (XAI), algorithmic fairness, statistical modeling, and business intelligence**. I build end-to-end, reproducible analytical pipelines in **Python, R, SQL, Power BI, and D3.js**—translating complex datasets into transparent, decision-ready insights across domains including finance, environmental analytics, and healthcare.
 
 ---
 
 ## Featured Projects
 
-| Project | Domain & Stack | Highlights & Deliverables |
+| Project | Focus & Tech Stack | Key Deliverables |
 | :--- | :--- | :--- |
-| **[Explainable AI in Breast Cancer Clinical Decision Support](./breast-cancer-xai-dissertation)** | **Healthcare ML & XAI**<br>Python, XGBoost, SHAP, Alibi (Anchor), Scikit-learn | MSc dissertation comparing SHAP and Anchor across fidelity, perturbation stability (800 perturbations), sparsity, and false-negative clinical error analysis on the WBCD dataset. Includes full notebook, paper, slides, and video walkthrough[cite: 6, 21, 24]. |
+| **[Explainable AI in Clinical Decision Support](./breast-cancer-xai-dissertation)** | **Machine Learning & XAI**<br>Python, XGBoost, SHAP, Alibi (Anchor), Scikit-learn | MSc dissertation evaluating SHAP and Anchor across fidelity, perturbation stability (800 perturbations), sparsity, and false-negative error analysis. Includes reproducible notebook, research paper, slides, and video walkthrough. |
+| *Algorithmic Fairness in Credit Scoring (Coming Soon)* | **AI Ethics & Interactive Visualization**<br>Python, Random Forest, D3.js | Quantitative audit of demographic parity and equal opportunity on the German Credit dataset, paired with an interactive D3.js dashboard. |
+| *Hospital Readmission Business Intelligence (Coming Soon)* | **Business Intelligence & Analytics**<br>Power BI, Power Query, DAX | Multi-page executive and technical BI solution analyzing 10 years of patient encounter and readmission drivers. |
+| *Weather & Climate API Analytics Pipeline (Coming Soon)* | **Data Engineering & Statistical Analysis**<br>Python, SQLite3, Open-Meteo API, Matplotlib | Modular CLI ingestion, relational querying, and automated visual reporting pipeline with black-box test suite. |
 
 ---
 
 ## Core Technical Competencies
-* **Machine Learning & Explainable AI:** Supervised classification (XGBoost, Random Forest, Logistic Regression), hyperparameter tuning, bootstrap uncertainty estimation, SHAP, Anchor, algorithmic fairness auditing[cite: 17, 21].
-* **Programming & Data Engineering:** Python (`pandas`, `NumPy`, `scikit-learn`, `Matplotlib`, `Seaborn`), R, SQL, Git.
+* **Machine Learning & Explainable AI:** Supervised classification & ensemble methods (XGBoost, Random Forest, Logistic Regression), hyperparameter tuning, bootstrap uncertainty estimation, SHAP, Anchor, fairness & bias auditing.
+* **Programming & Data Engineering:** Python (`pandas`, `NumPy`, `scikit-learn`, `Matplotlib`, `Seaborn`), R (`tidyverse`, R Markdown), SQL / SQLite, REST API ingestion, Git.
 * **Business Intelligence & Visualization:** Power BI (DAX, Power Query), D3.js, Tableau.
-* **Clinical & Public Health Domain:** Cancer diagnostic pathways, screening program analytics, health & social care functional evaluation, monitoring & evaluation (M&E).
+* **Research & Analytical Rigor:** Experimental design, statistical inference, monitoring & evaluation (M&E), technical & executive reporting.
