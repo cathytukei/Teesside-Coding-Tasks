@@ -1,31 +1,47 @@
-# Algorithmic Fairness & Bias Auditing in Credit Scoring
+# Assessing Bias in a Machine Learning Model in Financial Credit Scoring
 
 **MSc Applied Data Science — AI Ethics & Responsible AI Module (2026)**
 
 ## Overview
-Automated credit-scoring models can perpetuate historical socioeconomic and demographic disparities even when protected attributes are excluded or downweighted. This project conducts an empirical **algorithmic fairness and bias audit** on the **German Credit dataset** ($N = 1,000$ loan applicants) using a **Random Forest classifier**, evaluating subgroup disparities across **sex/gender** alongside interactive visual storytelling and executive ethical governance recommendations.
+Automated credit-scoring models can perpetuate historical socioeconomic and demographic disparities even when class-imbalance weights are applied[cite: 3, 5, 11]. This project conducts an empirical **algorithmic fairness and bias audit** on the **Statlog German Credit dataset** ($N = 1,000$ loan applicants; $690$ male, $310$ female; $700$ Good vs. $300$ Bad credit risk) using a **Random Forest classifier** (`n_estimators=100`, class-weighted, 80/20 stratified split)[cite: 3, 4, 5, 10].
+
+Because single fairness definitions can mask subgroup harm, the audit evaluates predictions across **gender** using three distinct fairness criteria—**Equal Accuracy**, **Demographic Parity**, and **Equal Opportunity**—and documents governance boundaries in a structured **Model Card**[cite: 5, 6, 7, 9, 10, 11].
 
 ---
 
-## Fairness Audit & Methodology
-* **Exploratory & Subgroup Analysis:** Examined baseline credit risk distributions across applicant demographics (`gender_distribution.png`, `risk_by_gender.png`, `risk_distribution.png`) to surface underlying historical base-rate differences prior to modeling.
-* **Quantitative Fairness Metrics:** Evaluated model predictions across demographic subgroups using **Demographic Parity** (selection/approval rate parity) and **Equal Opportunity** (true positive rate parity) to quantify disparate impact (`fairness_comparison.png`).
-* **Ethical & Regulatory Framing:** Assessed trade-offs between predictive accuracy, subgroup parity, and transparency in alignment with responsible AI governance standards for high-stakes financial decision-making.
+## Key Results & Subgroup Fairness Audit
+
+### Overall Classification Performance ($n = 200$ Test Set)
+* **Overall Accuracy:** **73.0%**[cite: 6, 9]
+* **Good-Risk Class:** Recall = **0.8929** | F1-Score = **0.82** ($125$ True Positives, $15$ False Negatives)[cite: 6]
+* **Bad-Risk Class:** F1-Score = **0.44** ($21$ True Negatives, $39$ False Positives)[cite: 6]
+
+### Subgroup Fairness Comparison (Male vs. Female)
+
+| Fairness Criterion | Male | Female | Disparity / Ratio | Key Takeaway |
+| :--- | :---: | :---: | :---: | :--- |
+| **Equal Accuracy** | **75.7%** | 66.7% | $-9.0\text{ pp}$ gap | Model predicts outcomes substantially more accurately for male applicants[cite: 6, 10]. |
+| **Demographic Parity** (Selection Rate) | **82.9%** | 80.0% | **0.9655** ratio | Overall approval rates appear balanced across gender on the surface[cite: 6, 10]. |
+| **Equal Opportunity** (True Positive Rate) | **0.91** | 0.85 | $-0.06$ TPR gap | Qualified ("Good") female applicants are misclassified at a higher rate than qualified males[cite: 6, 10]. |
+
+### Critical Governance Takeaway
+Relying on **Demographic Parity alone (0.9655 ratio)** would falsely suggest the model is fair[cite: 7, 10]. Evaluating **Equal Accuracy** ($75.7\%$ vs. $66.7\%$) and **Equal Opportunity** ($0.91$ vs. $0.85$) reveals measurable performance disparities disadvantaging female applicants—demonstrating why multi-metric auditing, proxy-variable scrutiny, and human-in-the-loop oversight are essential in high-stakes lending[cite: 6, 7, 9, 10, 11].
 
 ---
 
 ## Tech Stack
-* **Language:** Python (Jupyter Notebook)
-* **Libraries:** `pandas`, `NumPy`, `scikit-learn` (`RandomForestClassifier`), `Matplotlib`, `Seaborn`
+* **Language:** Python (Jupyter Notebook)[cite: 3, 9]
+* **Libraries:** `pandas`, `NumPy`, `scikit-learn` (`RandomForestClassifier`, `StandardScaler`), `Matplotlib`, `Seaborn`[cite: 3, 4, 5, 9]
 
 ---
 
 ## Repository Contents
-* [`ai-ethics-fairness-audit.ipynb`](./ai-ethics-fairness-audit.ipynb) — Reproducible Python pipeline for data preprocessing, Random Forest classification, and subgroup fairness evaluation (Demographic Parity & Equal Opportunity).
-* [`ai-ethics-fairness-report.pdf`](./ai-ethics-fairness-report.pdf) — Conference-style AI Ethics research paper detailing empirical bias findings, ethical trade-offs, and mitigation recommendations.
-* [`german.data`](./german.data) — German Credit dataset ($1,000$ instances, 21 attributes) used to run the fairness audit.
-* [`presentation-walkthrough.mp4`](./presentation-walkthrough.mp4) — Recorded video walkthrough covering the interactive fairness visualizations, audit findings, and ethical conclusions.
-* `fairness_comparison.png`, `gender_distribution.png`, `risk_by_gender.png`, `risk_distribution.png` — High-resolution diagnostic and subgroup fairness visualizations generated by the audit pipeline.
+* [`ai-ethics-fairness-audit.ipynb`](./ai-ethics-fairness-audit.ipynb) — Reproducible Python pipeline for domain label mapping, gender feature extraction (`sex_marital_status`), Random Forest modeling, and subgroup fairness evaluation[cite: 3, 4, 5, 10].
+* [`ai-ethics-fairness-report.pdf`](./ai-ethics-fairness-report.pdf) — Research report and structured **Model Card** detailing experimental setup, subgroup fairness results, limitations, and bias-mitigation strategies[cite: 1, 2, 6, 7, 9, 10, 11].
+* [`german.data`](./german.data) — UCI Statlog German Credit dataset ($1,000$ instances, 20 input features + target)[cite: 3, 10].
+* [`presentation-walkthrough.mp4`](./presentation-walkthrough.mp4) — Recorded video walkthrough covering the fairness metrics, visual diagnostics, and ethical governance recommendations.
+* [`fairness_comparison.png`](./fairness_comparison.png), [`gender_distribution.png`](./gender_distribution.png), [`risk_by_gender.png`](./risk_by_gender.png), [`risk_distribution.png`](./risk_distribution.png) — Diagnostic and subgroup fairness charts generated by the audit pipeline[cite: 4, 5, 6].
+
 ---
 
 ## Presentation Walkthrough
