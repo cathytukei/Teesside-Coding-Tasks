@@ -55,8 +55,10 @@ Audit of the 4 XGBoost false-negative malignant cases (source rows `5`, `73`, `2
 ---
 
 ## Repository Contents
-* [`breast-cancer-xai-analysis.ipynb`](./breast-cancer-xai-analysis.ipynb) — Full reproducible pipeline: preprocessing, 5-fold CV hyperparameter optimization, 2,000-resample bootstrap CIs, TreeSHAP & Anchor generation, perturbation stability experiments, and false-negative error auditing[cite: 15, 17, 21].
-* [`dissertation-report.pdf`](./dissertation-report.pdf) — Complete MSc dissertation manuscript formatted for *Artificial Intelligence in Medicine*[cite: 1].
+* [`breast-cancer-xai-analysis.ipynb`](./breast-cancer-xai-analysis.ipynb) — Full reproducible pipeline: preprocessing, 5-fold CV hyperparameter optimization, 2,000-resample bootstrap CIs, TreeSHAP & Anchor generation, perturbation stability experiments, and false-negative error auditing.
+* [`wdbc.data`](./wdbc.data) — Wisconsin Breast Cancer Diagnostic (WBCD) dataset (569 instances, 30 nuclear morphology features) used to run the analysis.
+* [`wdbc.names`](./wdbc.names) — UCI attribute documentation and dataset metadata for `wdbc.data`.
+* [`dissertation-report.pdf`](./dissertation-report.pdf) — Complete MSc dissertation manuscript formatted for *Artificial Intelligence in Medicine*.
 * [`presentation-slides.pdf`](./presentation-slides.pdf) — Executive research defense slide deck.
 * [`presentation-walkthrough.mp4`](./presentation-walkthrough.mp4) — Recorded video walkthrough of methodology, results, and clinical implications.
 
